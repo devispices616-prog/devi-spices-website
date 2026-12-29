@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/Logo.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/Logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Club — ദേവി SPICES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .auth-stage {
+      min-height: calc(100vh - 140px);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(201,162,39,0.18), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(24,75,52,0.55), transparent 50%),
+        linear-gradient(135deg, #061810, #0d3020);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+      perspective: 1200px;
+    }
+    .auth-card-3d {
+      width: 100%;
+      max-width: 820px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      background: rgba(10, 34, 23, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(243, 222, 152, 0.45);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(201, 162, 39, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+    @media (max-width: 720px) {
+      .auth-card-3d { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+    }
+    .auth-visual {
+      background:
+        linear-gradient(180deg, rgba(6,24,16,0.35), rgba(6,24,16,0.92)),
+        url('elachi.jpg') center/cover no-repeat;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(201,162,39,0.3);
+      transform: translateZ(20px);
+    }
+    .auth-visual h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+    .auth-form-box {
+      padding: 34px 30px;
+      color: #fff;
+      transform: translateZ(15px);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 16px 0 20px;
+    }
+    .a-tab {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(243,222,152,0.22);
+      color: #cfe0d7;
+      padding: 9px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .a-tab.active {
+      background: var(--gold);
+      color: #0b1c12;
+      border-color: var(--gold);
+    }
+    .a-input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(243,222,152,0.3);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .a-input::placeholder { color: #b5c9bf; }
+    .a-input:focus { border-color: var(--gold-light); }
+    .a-link { color: var(--gold-light); font-size: 12.5px; text-decoration: none; cursor: pointer; }
+    .member-box {
+      background: linear-gradient(135deg, rgba(201,162,39,0.2), rgba(6,24,16,0.9));
+      border: 1px solid rgba(243,222,152,0.45);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    /* 3D Elephant OTP Popup */
+.ele-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 18, 12, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  perspective: 1000px;
+}
+.ele-overlay.show { display: flex; }
+
+.ele-card {
+  background: linear-gradient(145deg, #0d3221, #061810);
+  border: 2px solid var(--gold-light);
+  border-radius: 22px;
+  padding: 30px 26px;
+  width: 90%;
+  max-width: 340px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(201, 162, 39, 0.35);
+  animation: elePop3D 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+  transform-style: preserve-3d;
+}
+@keyframes elePop3D {
+  0% { opacity: 0; transform: translateY(50px) rotateX(-35deg) scale(0.7); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+}
+
+.ele-badge {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f7e49e, #c9a227 55%, #7a5e10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  box-shadow: 0 16px 32px rgba(0,0,0,0.45), inset 0 2px 10px rgba(255,255,255,0.6);
+  animation: eleFloat 2.4s ease-in-out infinite;
+  transform: translateZ(30px);
+}
+@keyframes eleFloat {
+  0%, 100% { transform: translateZ(30px) translateY(0) rotateY(-8deg); }
+  50% { transform: translateZ(40px) translateY(-8px) rotateY(8deg); }
+}
+  </style>
+</head>
+<div class="ele-overlay" id="elePopup">
+  <div class="ele-card">
+    <div class="ele-badge">🐘</div>
+    <h3 style="font-family:'Cormorant Garamond',serif; color:var(--gold-light); font-size:28px; margin-bottom:6px;">
+      OTP Delivered!
+    </h3>
+    <p id="eleMsg" style="font-size:13.5px; color:#dce8e1; margin-bottom:18px; line-height:1.5;">
+      Check your email inbox (and Spam folder) for your royal login link.
+    </p>
+    <button class="btn-gold" style="width:100%;" onclick="closeElePopup()">Okay, Got It</button>
+  </div>
+</div>
+<body>
+  <div class="topbar">Direct from Idukki Estates • Free Shipping Above ₹499 • COD & UPI Available</div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="Logo.png" alt="Devi Spices Logo" />
+        <div><strong>ദേവി SPICES</strong><span>Kerala Heritage</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop All</a>
+        <a href="heritage.html">Our Heritage</a>
+        <a href="account.html" class="active">Account</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="checkout.html" class="nav-btn">Cart <span class="cart-badge" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </header>
+  <div class="gold-line"></div>
+
+  <section class="auth-stage" id="tiltStage">
+    <div class="auth-card-3d" id="tiltCard">
+      <div class="auth-visual">
+        <div>
+          <img src="Logo.png" alt="Devi Spices" style="width:54px;height:54px;border-radius:50%;border:1.5px solid #c9a227;background:#fff;padding:2px;margin-bottom:14px;" />
+          <h2>ദേവി SPICES<br/>Member Club</h2>
+        </div>
+        <p style="font-size:13px;color:#dce8e1;">Track your fresh Idukki spice orders, save addresses, and reorder in one click.</p>
+      </div>
+
+      <div class="auth-form-box">
+        <h1 style="font-family:'Cormorant Garamond',serif; color:var(--gold-light); font-size:30px; line-height:1;">Your Account</h1>
+        <p style="font-size:12.5px; color:#b8ccc1; margin-top:4px;">Sign in or create an account to manage orders</p>
+
+        <div id="authTabs" class="auth-tabs">
+          <button class="a-tab active" onclick="showTab('login', this)">Login</button>
+          <button class="a-tab" onclick="showTab('signup', this)">Create Account</button>
+          <button class="a-tab" onclick="showTab('otp', this)">Email OTP</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="panel-login">
+          <input type="email" id="login-email" class="a-input" placeholder="Email Address" />
+          <input type="password" id="login-password" class="a-input" placeholder="Password" />
+          <button class="btn-gold" style="width:100%;" onclick="doLogin()">Login</button>
+          <p style="text-align:right; margin-top:10px;">
+            <a class="a-link" onclick="showTab('forgot')">Forgot Password?</a>
+          </p>
+        </div>
+
+<label style="display:flex; align-items:flex-start; gap:10px; font-size:13px; color:#e8e2cf; margin:14px 0; cursor:pointer;">
+  <input type="checkbox" required style="margin-top:3px; accent-color:#d4af37;" />
+  <span>I agree to the <a href="/terms.html" target="_blank" style="color:#d4af37;">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" style="color:#d4af37;">Privacy Policy</a>.</span>
+</label>
+
+        <!-- Sign Up Form -->
+        <div id="panel-signup" style="display:none;">
+          <input type="text" id="signup-name" class="a-input" placeholder="Full Name" />
+          <input type="tel" id="signup-phone" class="a-input" placeholder="Mobile Number (+91...)" />
+          <input type="email" id="signup-email" class="a-input" placeholder="Email Address" />
+          <input type="password" id="signup-password" class="a-input" placeholder="Create Password (min 6 chars)" />
+          <button class="btn-gold" style="width:100%;" onclick="doSignUp()">Create Account</button>
+        </div>
+
+        <!-- Email OTP Form -->
+<div id="panel-otp" style="display:none;">
+  <input type="email" id="otp-email" class="a-input" placeholder="Enter your Email Address" />
+  <button class="btn-gold" style="width:100%; margin-bottom:10px;" onclick="sendEmailOTP()">Send Login Link / OTP</button>
+  <div id="otp-verify-box" style="display:none;">
+    <input type="text" id="otp-code" class="a-input" placeholder="Enter 6-digit OTP from Email" />
+    <button class="btn-solid" style="width:100%; padding:11px;" onclick="verifyEmailOTP()">Verify & Login</button>
+  </div>
+  <p style="font-size:11.5px; color:#b8ccc1; margin-top:6px;">Check your inbox (and Spam folder) for the instant login link or code.</p>
+</div>
+
+        <!-- Forgot Password Form -->
+        <div id="panel-forgot" style="display:none;">
+          <input type="email" id="forgot-email" class="a-input" placeholder="Enter Registered Email" />
+          <button class="btn-gold" style="width:100%;" onclick="doForgot()">Send Reset Link</button>
+          <p style="text-align:center; margin-top:10px;">
+            <a class="a-link" onclick="showTab('login')">← Back to Login</a>
+          </p>
+        </div>
+
+        <!-- Logged-In Member Panel -->
+        <div id="panel-member" style="display:none;">
+          <div class="member-box">
+            <small style="color:var(--gold-light); letter-spacing:1.5px; text-transform:uppercase; font-size:10px;">Verified Member</small>
+            <p id="memberInfo" style="font-weight:700; margin-top:4px; word-break:break-all;"></p>
+          </div>
+          <div id="memberOrders" style="max-height:180px; overflow-y:auto; font-size:12.5px; color:#dce8e1; margin-bottom:12px;"></div>
+          <button class="btn-solid" style="width:100%; background:#b42318; color:#fff; padding:11px;" onclick="doLogout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div><h4>ദേവി SPICES</h4><p>Authentic unpolished Kerala spices delivered fresh.</p></div>
+      <div><h4>Direct Support</h4><p>📞 <a href="tel:+916382104891">+91 63821 04891</a></p><p>📧 <a href="mailto:devispices616@gmail.com">devispices616@gmail.com</a></p></div>
+      <div><h4>Quick Links</h4><p><a href="index.html">Home</a></p><p><a href="shop.html">Shop All</a></p><p><a href="checkout.html">Cart & Checkout</a></p></div>
+    </div>
+    <div style="width: 100%; text-align: center; border-top: 1px solid rgba(212,175,55,0.25); margin-top: 28px; padding-top: 18px;">
+  <p style="font-size: 13px; margin: 0 0 8px 0;">
+    <a href="/privacy.html" style="color: #d4af37; text-decoration: none; margin: 0 10px;">Privacy Policy</a> |
+    <a href="/terms.html" style="color: #d4af37; text-decoration: none; margin: 0 10px;">Terms &amp; Conditions</a> |
+    <a href="/refund.html" style="color: #d4af37; text-decoration: none; margin: 0 10px;">Refund &amp; Cancellation</a> |
+    <a href="/shipping.html" style="color: #d4af37; text-decoration: none; margin: 0 10px;">Shipping Policy</a>
+  </p>
+  <p style="font-size: 12px; color: #e8e2cf; opacity: 0.85; margin: 0;">
+    Devi Spices • Nandhivaram, Guduvanchery, Chengalpattu, Tamil Nadu | devispices616@gmail.com | +91 63821 04891
+  </p>
+</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Subtle 3D Mouse Tilt Effect
+    const stage = document.getElementById("tiltStage");
+    const card = document.getElementById("tiltCard");
+    stage.addEventListener("mousemove", (e) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    stage.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+
+    function showTab(name, btn) {
+      ["login", "signup", "otp", "forgot", "member"].forEach(id => {
+        document.getElementById("panel-" + id).style.display = id === name ? "block" : "none";
+      });
+      if (btn) {
+        document.querySelectorAll(".a-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+    }
+
+    async function doLogin() {
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      if (!email || !password) return alert("Enter email and password.");
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return alert(error.message);
+      checkSession();
+    }
+
+    async function doSignUp() {
+      const name = document.getElementById("signup-name").value.trim();
+      const phone = document.getElementById("signup-phone").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const password = document.getElementById("signup-password").value;
+      if (!email || password.length < 6) return alert("Enter valid email and password (min 6 chars).");
+      const { error } = await sb.auth.signUp({
+        email, password, options: { data: { full_name: name, phone } }
+      });
+      if (error) return alert(error.message);
+      alert("Account created! Check your email to confirm, then login.");
+      showTab("login");
+    }
+
+    async function sendEmailOTP() {
+  const emailInput = document.getElementById("otp-email");
+  const email = emailInput ? emailInput.value.trim() : "";
+
+  if (!email) {
+    return alert("Please enter your email address.");
+  }
+
+  const { error } = await sb.auth.signInWithOtp({
+    email: email,
+    options: {
+      emailRedirectTo: window.location.origin + "/account.html"
+    }
+  });
+
+  if (error) {
+    return alert("OTP Error: " + error.message);
+  }
+
+  document.getElementById("otp-verify-box").style.display = "block";
+  showElePopup(email);
+}
+
+    async function verifyEmailOTP() {
+  const email = document.getElementById("otp-email").value.trim();
+  const token = document.getElementById("otp-code").value.trim();
+
+  if (!email || !token) {
+    return alert("Enter your email and the 6-digit OTP.");
+  }
+
+  const { error } = await sb.auth.verifyOtp({
+    email: email,
+    token: token,
+    type: "email"
+  });
+
+  if (error) {
+    return alert("Verify Error: " + error.message);
+  }
+
+  checkSession();
+}
+
+    async function doForgot() {
+      const email = document.getElementById("forgot-email").value.trim();
+      if (!email) return alert("Enter your registered email.");
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + "/account.html"
+      });
+      if (error) return alert(error.message);
+      alert("Password reset link sent to your email!");
+    }
+
+    async function doLogout() {
+      await sb.auth.signOut();
+      document.getElementById("authTabs").style.display = "grid";
+      showTab("login");
+    }
+
+    async function checkSession() {
+      if (typeof sb === "undefined") return;
+      const { data: { user } } = await sb.auth.getUser();
+      if (user) {
+        document.getElementById("authTabs").style.display = "none";
+        document.getElementById("memberInfo").innerText = user.user_metadata?.full_name || user.email || user.phone;
+        showTab("member");
+        if (typeof loadUserOrders === "function") loadUserOrders("memberOrders");
+      }
+    }
+    checkSession();
+  </script>
+  <!-- Simple Essential Cookie Notice -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:16px; left:16px; right:16px; max-width:520px; margin:0 auto; background:#0a1f14; color:#f5f0e1; border:1px solid #d4af37; border-radius:12px; padding:14px 18px; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,0.5); font-size:13px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <span>We use essential cookies to keep your cart &amp; login working. See our <a href="/privacy.html" style="color:#d4af37; text-decoration:underline;">Privacy Policy</a>.</span>
+  <button onclick="localStorage.setItem('cookie_ok','1'); document.getElementById('cookie-banner').style.display='none';" style="background:#d4af37; color:#0a1f14; border:none; padding:7px 16px; border-radius:8px; font-weight:700; cursor:pointer;">Got it</button>
+</div>
+<script>
+  if (!localStorage.getItem('cookie_ok')) {
+    document.getElementById('cookie-banner').style.display = 'flex';
+  }
+</script>
+</body>
+</html>

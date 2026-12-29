@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/Logo.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/Logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All — ദേവി SPICES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .shop-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 28px; }
+    .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { background: #fff; border: 1px solid var(--border); padding: 7px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--emerald); }
+    .pill.active, .pill:hover { background: var(--emerald); color: var(--gold-light); border-color: var(--emerald); }
+    .search-input { padding: 9px 16px; border: 1px solid var(--border); border-radius: 99px; min-width: 240px; font-size: 13px; outline: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">Direct from Idukki Estates • Free Shipping Above ₹499 • COD & UPI Available</div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="Logo.png" alt="Devi Spices Logo" />
+        <div><strong>ദേവി SPICES</strong><span>Kerala Heritage</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop All</a>
+        <a href="heritage.html">Our Heritage</a>
+        <a href="account.html">Account</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="checkout.html" class="nav-btn">Cart <span class="cart-badge" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </header>
+  <div class="gold-line"></div>
+
+  <section class="container">
+    <div class="sec-head">
+      <span>100% Pure & Unpolished</span>
+      <h2>Complete Spice Collection</h2>
+    </div>
+
+    <div class="shop-tools">
+      <div class="cat-pills">
+        <button class="pill active" onclick="setShopCat('All', this)">All</button>
+        <button class="pill" onclick="setShopCat('Spices', this)">Whole Spices</button>
+        <button class="pill" onclick="setShopCat('Tea & Coffee', this)">Tea & Coffee</button>
+        <button class="pill" onclick="setShopCat('Personal Care', this)">Natural Soaps</button>
+      </div>
+      <input type="text" id="shopSearch" class="search-input" placeholder="Search cardamom, pepper, tea..." oninput="renderShop()" />
+    </div>
+
+    <div class="product-grid" id="shopGrid"></div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div><h4>ദേവി SPICES</h4><p>Authentic unpolished Kerala spices delivered fresh.</p></div>
+      <div><h4>Direct Support</h4><p>📞 <a href="tel:+916382104891">+91 63821 04891</a></p><p>📧 <a href="mailto:devispices616@gmail.com">devispices616@gmail.com</a></p></div>
+      <div><h4>Quick Links</h4><p><a href="index.html">Home</a></p><p><a href="heritage.html">Our Heritage</a></p><p><a href="checkout.html">Cart & Checkout</a></p></div>
+    </div>
+    <div style="width: 100%; text-align: center; border-top: 1px solid rgba(212,175,55,0.25); margin-top: 28px; padding-top: 18px;">
+  <p style="font-size: 13px; margin: 0 0 8px 0;">
+    <a href="/privacy.html" style="color: #d4af37; text-decoration: none; margin: 0 10px;">Privacy Policy</a> |
+    <a href="/terms.html" style="color: #d4af37; text-decoration: none; margin: 0 10px;">Terms &amp; Conditions</a> |
+    <a href="/refund.html" style="color: #d4af37; text-decoration: none; margin: 0 10px;">Refund &amp; Cancellation</a> |
+    <a href="/shipping.html" style="color: #d4af37; text-decoration: none; margin: 0 10px;">Shipping Policy</a>
+  </p>
+  <p style="font-size: 12px; color: #e8e2cf; opacity: 0.85; margin: 0;">
+    Devi Spices • Nandhivaram, Guduvanchery, Chengalpattu, Tamil Nadu | devispices616@gmail.com | +91 63821 04891
+  </p>
+</div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let activeCat = "All";
+    function setShopCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderShop();
+    }
+    function renderShop() {
+      const q = document.getElementById("shopSearch").value.trim().toLowerCase();
+      const items = DS_CATALOG.filter(p =>
+        (activeCat === "All" || p.category === activeCat) &&
+        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      );
+      document.getElementById("shopGrid").innerHTML = items.length
+        ? items.map(renderCardHTML).join("")
+        : "<p style='color:#666;'>No products found matching your search.</p>";
+    }
+    renderShop();
+  </script>
+  <!-- Simple Essential Cookie Notice -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:16px; left:16px; right:16px; max-width:520px; margin:0 auto; background:#0a1f14; color:#f5f0e1; border:1px solid #d4af37; border-radius:12px; padding:14px 18px; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,0.5); font-size:13px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <span>We use essential cookies to keep your cart &amp; login working. See our <a href="/privacy.html" style="color:#d4af37; text-decoration:underline;">Privacy Policy</a>.</span>
+  <button onclick="localStorage.setItem('cookie_ok','1'); document.getElementById('cookie-banner').style.display='none';" style="background:#d4af37; color:#0a1f14; border:none; padding:7px 16px; border-radius:8px; font-weight:700; cursor:pointer;">Got it</button>
+</div>
+<script>
+  if (!localStorage.getItem('cookie_ok')) {
+    document.getElementById('cookie-banner').style.display = 'flex';
+  }
+</script>
+</body>
+</html>

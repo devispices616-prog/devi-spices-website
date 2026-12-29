@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/Logo.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/Logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — ദേവി SPICES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pd-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 38px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .pd-wrap { grid-template-columns: 1fr; } }
+    .pd-img-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      background: var(--cream);
+      max-height: 460px;
+    }
+    .pd-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pd-cat { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .pd-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 44px); color: var(--emerald); line-height: 1.1; margin: 6px 0 12px; }
+    .pd-desc { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; }
+    .pd-var-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pd-var {
+      padding: 8px 18px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pd-var.active { background: var(--emerald); color: var(--gold-light); border-color: var(--emerald); }
+    .pd-price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; }
+    .pd-now { font-size: 28px; font-weight: 800; color: var(--emerald); }
+    .pd-mrp { font-size: 16px; color: var(--muted); text-decoration: line-through; }
+    .pd-off { background: var(--emerald); color: var(--gold-light); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; }
+    .pd-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+    .pd-trust {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--emerald); font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Direct from Idukki Estates • Free Shipping Above ₹499 • COD & UPI Available</div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="Logo.png" alt="Devi Spices Logo" />
+        <div><strong>ദേവി SPICES</strong><span>Kerala Heritage</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop All</a>
+        <a href="heritage.html">Our Heritage</a>
+        <a href="account.html">Account</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="checkout.html" class="nav-btn">Cart <span class="cart-badge" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </header>
+  <div class="gold-line"></div>
+
+  <section class="container">
+    <a href="shop.html" style="display:inline-block; margin-bottom:20px; color:var(--emerald); text-decoration:none; font-size:13px; font-weight:600;">← Back to Shop</a>
+    <div class="pd-wrap" id="pdContent"></div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div><h4>ദേവി SPICES</h4><p>Authentic unpolished Kerala spices delivered fresh.</p></div>
+      <div><h4>Direct Support</h4><p>📞 <a href="tel:+916382104891">+91 63821 04891</a></p><p>📧 <a href="mailto:devispices616@gmail.com">devispices616@gmail.com</a></p></div>
+      <div><h4>Quick Links</h4><p><a href="index.html">Home</a></p><p><a href="shop.html">Shop All</a></p><p><a href="checkout.html">Cart & Checkout</a></p></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const prodId = params.get("id") || DS_CATALOG[0].id;
+    const prod = DS_CATALOG.find(p => p.id === prodId) || DS_CATALOG[0];
+    let selIdx = 0;
+
+    function selectPdVar(i) { selIdx = i; renderPD(); }
+    function buyNowPD() { addItemToCart(prod.id, selIdx); window.location.href = "checkout.html"; }
+
+    function renderPD() {
+      const v = prod.variants[selIdx];
+      const off = Math.round(((v.mrp - v.price) / v.mrp) * 100);
+      document.title = `${prod.name} — ദേവി SPICES`;
+      document.getElementById("pdContent").innerHTML = `
+        <div class="pd-img-box"><img src="${prod.img}" alt="${prod.name}" /></div>
+        <div>
+          <span class="pd-cat">${prod.category} • Idukki Direct</span>
+          <h1 class="pd-title">${prod.name}</h1>
+          <p class="pd-desc">${prod.desc}</p>
+          <div style="font-size:12px; font-weight:700; color:var(--emerald); margin-bottom:8px;">Select Pack Size</div>
+          <div class="pd-var-row">
+            ${prod.variants.map((vr, i) => `<button class="pd-var ${i === selIdx ? 'active' : ''}" onclick="selectPdVar(${i})">${vr.label} — ₹${vr.price}</button>`).join("")}
+          </div>
+          <div class="pd-price">
+            <span class="pd-now">₹${v.price}</span>
+            <span class="pd-mrp">₹${v.mrp}</span>
+            <span class="pd-off">${off}% OFF</span>
+          </div>
+          <div class="pd-actions">
+            <button class="btn-outline" style="flex:1; padding:13px;" onclick="addItemToCart('${prod.id}', ${selIdx})">Add to Cart</button>
+            <button class="btn-gold" style="flex:1; text-align:center;" onclick="buyNowPD()">Buy Now</button>
+          </div>
+          <div class="pd-trust">
+            <div>100% Pure & Unpolished</div>
+            <div>Moisture-Lock Pouch</div>
+            <div>Cash on Delivery & UPI</div>
+            <div>Free Delivery Above ₹499</div>
+          </div>
+        </div>
+      `;
+    }
+    renderPD();
+  </script>
+  <!-- Simple Essential Cookie Notice -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:16px; left:16px; right:16px; max-width:520px; margin:0 auto; background:#0a1f14; color:#f5f0e1; border:1px solid #d4af37; border-radius:12px; padding:14px 18px; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,0.5); font-size:13px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <span>We use essential cookies to keep your cart &amp; login working. See our <a href="/privacy.html" style="color:#d4af37; text-decoration:underline;">Privacy Policy</a>.</span>
+  <button onclick="localStorage.setItem('cookie_ok','1'); document.getElementById('cookie-banner').style.display='none';" style="background:#d4af37; color:#0a1f14; border:none; padding:7px 16px; border-radius:8px; font-weight:700; cursor:pointer;">Got it</button>
+</div>
+<script>
+  if (!localStorage.getItem('cookie_ok')) {
+    document.getElementById('cookie-banner').style.display = 'flex';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+:root {
+  --emerald: #0a2619;
+  --emerald-dark: #061810;
+  --gold: #c9a227;
+  --gold-light: #f3de98;
+  --gold-grad: linear-gradient(90deg, #9d7b17, #f3de98, #c9a227, #f3de98, #9d7b17);
+  --ivory: #fbf8f1;
+  --cream: #f4eee1;
+  --card: #ffffff;
+  --text: #18211b;
+  --muted: #5c6860;
+  --border: #e5dcc9;
+  --danger: #b42318;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--ivory);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Gold Hairline */
+.gold-line { height: 2px; width: 100%; background: var(--gold-grad); }
+
+/* Announcement Bar */
+.topbar {
+  background: var(--emerald-dark);
+  color: var(--gold-light);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  font-weight: 600;
+}
+
+/* Header */
+header {
+  background: rgba(10, 38, 25, 0.97);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.4);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+}
+.brand img {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: #fff;
+  padding: 2px;
+  object-fit: contain;
+}
+.brand strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--gold-light);
+  display: block;
+  line-height: 1;
+}
+.brand span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c7dcd1;
+}
+
+.nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.nav-links a {
+  color: #e4f0ea;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: 0.2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(201,162,39,0.45);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-btn:hover { background: rgba(201,162,39,0.2); }
+.cart-badge {
+  background: var(--gold);
+  color: #0b1c12;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 99px;
+  margin-left: 4px;
+}
+
+/* Buttons */
+.btn-gold {
+  display: inline-block;
+  background: var(--gold-grad);
+  background-size: 200% auto;
+  color: #0b1c12;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-position 0.3s ease;
+}
+.btn-gold:hover { background-position: right center; }
+.btn-solid {
+  background: var(--emerald);
+  color: var(--gold-light);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--emerald);
+  color: var(--emerald);
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Layout Helpers */
+.container { max-width: 1280px; margin: 0 auto; padding: 48px 20px; }
+.sec-head { text-align: center; margin-bottom: 32px; }
+.sec-head span { font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.sec-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 40px); color: var(--emerald); margin-top: 4px; }
+
+/* Product Grid & Cards */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 22px; }
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(10,38,25,0.1); border-color: var(--gold); }
+.img-wrap { height: 220px; position: relative; overflow: hidden; background: var(--cream); display: block; }
+.img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+.product-card:hover .img-wrap img { transform: scale(1.06); }
+.off-tag { position: absolute; top: 12px; left: 12px; background: var(--emerald); color: var(--gold-light); font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 4px; }
+.card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+.card-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+.card-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--emerald); text-decoration: none; line-height: 1.2; }
+.price-row { display: flex; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 6px; }
+.price-now { font-size: 19px; font-weight: 800; color: var(--emerald); }
+.price-mrp { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+
+/* Inputs */
+.field {
+  width: 100%;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  border: 1px solid #d5ccb8;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
+  background: #fff;
+}
+
+/* Footer */
+footer { background: var(--emerald-dark); color: #d6e4dc; padding: 40px 20px; font-size: 13px; }
+.footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+footer h4 { font-family: 'Cormorant Garamond', serif; color: var(--gold-light); font-size: 20px; margin-bottom: 8px; }
+footer a { color: #d6e4dc; text-decoration: none; }
+
+/* Floating Concierge Button */
+.concierge-fab {
+  position: fixed; bottom: 22px; right: 22px; z-index: 900;
+  background: var(--emerald); color: var(--gold-light);
+  border: 2px solid var(--gold);
+  border-radius: 99px;
+  padding: 11px 18px;
+  font-weight: 700; font-size: 12.5px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+}
+.concierge-box {
+  display: none; position: fixed; bottom: 78px; right: 22px; width: 320px; max-width: calc(100vw - 32px);
+  background: #0a2217; border: 1.5px solid var(--gold); border-radius: 16px; z-index: 950;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35); overflow: hidden;
+}
+.concierge-box.open { display: block; }
+.hero-full {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Full screen height */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Text left side-la irundha right-la pepper drop clear-ah theriyum */
+  padding: 0 8%;
+  background: #f5f5f5;
+}
+
+.hero-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* White video mela text sharp-ah theriya subtle gradient */
+.hero-light-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.15) 60%, rgba(255,255,255,0) 100%);
+  z-index: 2;
+}
+
+.hero-text-box {
+  position: relative;
+  z-index: 3;
+  max-width: 520px;
+}
+
+.hero-text-box h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: #123524; /* Deep Kerala Green */
+  margin-bottom: 12px;
+}
+
+.hero-text-box p {
+  font-size: 1.15rem;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #123524;
+  color: #d4af37; /* Gold text */
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+/* Mobile-la text center & neat alignment */
+@media (max-width: 768px) {
+  .hero-full {
+    height: 85vh;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero-light-overlay {
+    background: rgba(255, 255, 255, 0.45);
+  }
+}
